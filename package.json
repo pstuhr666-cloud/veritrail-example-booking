@@ -1,0 +1,12 @@
+{
+  "name": "veritrail-example-booking",
+  "private": true,
+  "description": "A small booking app, the kind an AI builder writes in an afternoon – used to show what Veritrail finds.",
+  "scripts": { "privacy": "npx veritrail-cli scan" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "next": "^16.0.0",
+    "openai": "^5.0.0",
+    "resend": "^4.0.0"
+  }
+}

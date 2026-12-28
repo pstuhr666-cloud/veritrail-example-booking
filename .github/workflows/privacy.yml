@@ -1,0 +1,27 @@
+# Checks every push and pull request for personal data flows with Veritrail.
+# Findings appear in the Security tab (code scanning) and as annotations on pull requests.
+#
+# This example repository contains its findings on purpose, so the job is set to --fail-on never and stays green.
+# In your own repository, use --fail-on risk (the default) so a pull request that adds a risk fails the check.
+name: Privacy check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  veritrail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Scan for personal data flows
+        run: npx --yes veritrail-cli@latest scan --no-write --sarif veritrail.sarif --fail-on never
+      - name: Upload findings to code scanning
+        # Pull requests from forks get a read-only token and cannot upload; the scan still runs and prints its findings.
+        if: always() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@v4
+        with: { sarif_file: veritrail.sarif, category: veritrail }
