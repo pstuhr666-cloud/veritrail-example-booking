@@ -12,7 +12,7 @@ cd veritrail-example-booking
 npx veritrail-cli scan
 ```
 
-Output (Veritrail 1.1.0, 28 December 2026):
+Output (Veritrail 1.1.1, 28 December 2026):
 
 ```text
 ✗ risk  VT-LOG-001   Personal data written to logs
